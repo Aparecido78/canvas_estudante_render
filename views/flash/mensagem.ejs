@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagens</title>
+
+    <style>
+        .alert-box {
+            padding: 10px 15px;
+            color: white;
+            border-radius: 5px;
+            position: relative;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .alert-error {
+            background-color: red;
+        }
+
+        .alert-success {
+            background-color: green;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 10px;
+            top: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .close-btn:hover {
+            color: #ddd;
+        }
+    </style>
+
+</head>
+<body>
+
+    <% if(error && error.length > 0){ %>
+        <div class="alert-box alert-error" id="msg-error">
+            Error: <%= error %>
+            <span class="close-btn" onclick="fecharMensagem('msg-error')">&times;</span>
+        </div>
+    <% } %>
+
+    <% if(success && success.length > 0){ %>
+        <div class="alert-box alert-success" id="msg-success">
+            Sucesso: <%= success %>
+            <span class="close-btn" onclick="fecharMensagem('msg-success')">&times;</span>
+        </div>
+    <% } %>
+
+    <script>
+        function fecharMensagem(id){
+            const elemento = document.getElementById(id);
+            if(elemento){
+                elemento.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

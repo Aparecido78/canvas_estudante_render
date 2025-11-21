@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/usuario/tarefa.css">
+    <link rel="stylesheet" href="/login.css">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="nav__pra_todos">
+         <a class="tela_inicial" href="/pagina/incial/usuario">Tela inicial</a>
+        <a class="sair_session" href="/sair">Sair</a>
+
+
+    </nav>
+    
+    <br><br>
+    <header class="container_pai_tarefas">
+    <h1 class="nome_tarefas">Todas as Tarefas</h1>
+      <% if(error && error.length > 0){  %>
+       <p style="color: white; background:red;"> Error: <%= error %> </p>
+
+    <%  }  %>
+
+    <% if(success && success.length > 0) { %>
+     
+        <p style="color: white; background: green;">Sucesso: <%= success %></p>
+
+
+    <% }  %>
+
+    <%  Tarefas_disciplinas.forEach(ta=>{  %>
+        <div class="tarefa_container">
+            <h3 class="materia_tarefa">Materia: <%= ta.Disciplina.nome %> </h3>
+            <p class="titulo_tarefa">Titulo: <%= ta.titulo %> </p>
+            <p class="enunciado_tarefa">Enunciado: <%= ta.enunciado %> </p>
+            <form class="form_tarefa" action="/resposta/aluno/<%= ta.id  %>" method="post">
+                <input type="hidden" name="DisciplinaId" value="<%= ta.Disciplina.id %>"> 
+                <label>Digite sua Resposta</label>
+                <input class="texto_terafa" type="text" name="texto">
+                <button class="butao_tarefa" type="submit">Enviar</button>
+                
+
+            </form>
+        </div>
+        <br><br><br>
+
+    <% })  %>
+   
+    </header>
+        
+<footer class="footer_pra_todos">
+    <p class="footer_canvas">© 2025 Canvas Estudantil — Todos os direitos reservados.</p>
+</footer>
+</body>
+</html>

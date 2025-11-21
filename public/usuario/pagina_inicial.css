@@ -1,0 +1,435 @@
+.menu{
+    top: 10%;
+    position: absolute;
+    width: 15%;
+    height: 700px;
+    background: rgb(11, 11, 70);
+    margin-right:30px;
+    display: block;
+    position: fixed;
+    border-radius: 20px;
+   
+}
+#perfil_aluno{   
+    display:none;
+}
+#notas__alunos{
+    display:none;
+}
+#botao_Disciplinas{
+    display: block;
+}
+.disciplinas_container{
+    position: relative;
+    border: solid 2px black;
+    display: flex;
+    margin-left: 20%;
+    width: 30%;
+    height: 400px;
+    margin: 20px;
+    top: 15px;
+}
+.disciplina_lider{
+    position: absolute;
+    display: flex;
+    width: 75%;
+    height: 850px;
+    
+    overflow: scroll;
+   
+    margin-left: 20%;
+    flex-wrap: wrap;
+    margin-bottom: 75%;
+}
+
+.separar_not_tar{
+    position: relative;
+    align-items: center;
+    position: absolute;
+    display: block;
+   
+    margin-left: 30%;
+    text-align:center;
+    margin-top: 64%;
+}
+.notificacoes{
+    background: rgb(11, 11, 70);
+   color:white;
+   border: solid 4px rgb(11, 11, 70);
+   box-shadow:  0 0 10px rgb(11, 11, 70) ;
+   width: 130%;
+}
+.tarefas{
+    background: rgb(11, 11, 70);
+   color:white;
+   border: solid 4px rgb(11, 11, 70);
+   box-shadow:  0 0 10px rgb(11, 11, 70) ;
+   width: 130%;
+}
+#botao_Disciplinas, #botao_notas, #botao_perfil{
+    color:white;
+    font-size: 35px;
+
+}
+#botao_Disciplinas{
+    position: relative;
+    top: 60px;
+
+}
+#botao_Disciplinas:hover{
+     font-size: 39px;
+     text-shadow: 0 0 10px white;
+
+
+}
+#botao_notas:hover{
+     font-size: 39px;
+     text-shadow: 0 0 10px white;
+
+
+}
+#botao_perfil:hover{
+     font-size: 39px;
+     text-shadow: 0 0 10px white;
+
+
+}
+
+#botao_perfil{
+    position: relative;
+    top: 140px;
+}
+#botao_notas{
+     position: relative;
+    top: 80px;
+}
+
+
+.notas__alunos{
+     position: absolute;
+    display: flex;
+    width: 75%;
+    height: 750px;
+   
+    margin-left: 20%;
+    flex-wrap: wrap;
+    margin-bottom: 75%;
+    
+}
+
+
+.perfil_aluno{
+     position: absolute;
+    display: flex;
+    width: 75%;
+    height: 750px;
+   
+    margin-left: 20%;
+    flex-wrap: wrap;
+    margin-bottom: 75%;
+
+}
+
+.notas_container_filho{
+    border: solid 2px black;
+    width: 70%;
+    height: 240px;
+    margin: 5px;
+    border-radius: 20px;
+    color: white;
+    font-size: 24px;
+    background: rgb(11, 11, 70);
+
+}
+
+.valor_da_nota{
+    color: rgb(11, 11, 70);
+    position: relative;
+    margin-left: 92%;
+    top:-47px;
+    width: 80px;
+    height: 40px;
+    background: white;
+    border-radius: 5px;
+    text-align: center;
+
+
+    
+}
+.nota_da_tarefa{
+     position: relative;
+    font-size: 30px;
+ 
+
+}
+.resposta_aluno{
+    position: relative;
+    font-size: 30px;
+    top: -15px;
+
+}
+.nome_disciplina{
+   
+    margin-top: 120%;
+
+
+}
+.nome_professor{
+   
+    margin-top: 130%;
+}
+.professor_disciplina{
+    position: absolute;
+     margin-top: 50%;
+      left: 34%;
+
+
+}
+.professor_disciplina ,.prof{
+    margin-left: 5%;
+}
+.editar_perfil{
+    width: 70%;
+    height: 400px;
+}
+.foto_disciplina{
+    position: absolute;
+    width: 200px;
+    height: 170px;
+    margin-left: 25%;
+}
+.usuario_nome{
+   
+    color: white;
+  margin-left: 19px;
+  position: absolute;
+    font-size: 35px;
+    z-index: 999;
+    top: -1px;
+    text-shadow: 0 0 10px white;
+
+}
+
+
+@media screen and (min-width:300px) and (max-width:700px) {
+    .menu{
+        display: none;
+    }
+    #botao_Disciplinas{
+        display: block;
+       
+        color: white;
+        font-size: 20px;
+
+    }
+    #botao_notas{
+        display: block;
+        
+        color: white;
+        font-size: 20px;
+
+    }
+    #botao_perfil{
+         display: block;
+        
+        color: white;
+        font-size: 20px;
+
+
+    }
+    .usuario_nome{
+        top: 10px;
+        font-size: 20px;
+        left: 20%;
+    }
+   .nav__pra_todos .sair_session{
+        position: absolute;
+        right: 60%;
+    }
+    .disciplinas_container{
+        width: 150%;
+        height: 220px;
+        right: 50px;
+    }
+
+    .foto_disciplina{
+        width: 70%;
+        height: 80px;
+    }
+    .notificacoes{
+        
+        font-size: 10px;
+       
+        width: 150%;
+       
+    }
+    .tarefas{
+        
+         font-size: 10px;
+          width: 150%;
+         
+         
+    }
+   .nom_disciplia{
+         position: relative;
+         font-size: 10px;
+         top: -28px;
+         font-size: 15px;
+
+   }
+
+   .prof{
+    position: relative;
+     font-size: 10px;
+     top: -25px;
+
+   }
+
+   .professor_disciplina{
+    display: block;
+    text-align: center;
+    align-items: center;
+   
+   }
+   
+   .separar_not_tar{
+    position: relative;
+     display: block;
+    text-align: center;
+    align-items: center;
+   
+    top: -10px;
+
+   }
+   .notas__alunos{
+    width: 100%;
+    height: 20px;
+    font-size: 20px;
+   
+
+   }
+
+   .editar_perfil{
+     position: relative;
+      margin-right: 50px;
+
+
+   }
+ .editar_perfil input{
+    position: relative;
+    width: 135%;
+    margin-right: 30px;
+    font-size: 30px;
+
+ }
+    
+}
+
+@media screen and (min-width:712px) and (max-width:1138px) {
+    .menu{
+        display: none;
+    }
+    #botao_Disciplinas{
+        display: block;
+       
+        color: white;
+        font-size: 20px;
+
+    }
+    #botao_notas{
+        display: block;
+        
+        color: white;
+        font-size: 20px;
+
+    }
+    #botao_perfil{
+         display: block;
+        
+        color: white;
+        font-size: 20px;
+
+
+    }
+    .usuario_nome{
+        top: 10px;
+        font-size: 20px;
+        left: 20%;
+    }
+   .nav__pra_todos .sair_session{
+        position: absolute;
+        right: 60%;
+    }
+    .disciplinas_container{
+        width: 150%;
+        height: 290px;
+        right: 50px;
+    }
+
+    .foto_disciplina{
+        width: 70%;
+        height: 140px;
+    }
+    .notificacoes{
+        
+        font-size: 10px;
+       
+        width: 150%;
+        font-size: 25px;
+       
+    }
+    .tarefas{
+        
+         font-size: 10px;
+          width: 150%;
+          font-size: 25px;
+         
+         
+    }
+   .nom_disciplia{
+         position: relative;
+         font-size: 10px;
+         top: -28px;
+         font-size: 25px;
+
+   }
+
+   .prof{
+    position: relative;
+     font-size: 20px;
+     top: -25px;
+
+   }
+
+   .professor_disciplina{
+    display: block;
+    text-align: center;
+    align-items: center;
+     top: -80px;
+
+   
+   }
+   
+   .separar_not_tar{
+    position: relative;
+     display: block;
+    text-align: center;
+    align-items: center;
+   
+    top: -110px;
+
+   }
+
+   .nav_ensino_nome{
+    display: none;
+
+   }
+   
+
+    
+}
+
+
+ #botao_Disciplinas_menor,#botao_notas_menor,#botao_perfil_menor, #menu_menor{
+        display: none;
+}

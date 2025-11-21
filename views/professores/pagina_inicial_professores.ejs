@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/professores/pagina_inicial.css">
+    
+
+    <title>Página do Professor</title>
+</head>
+<body class="bg-light">
+
+   
+    <nav class="nav-principal">
+        <h3 class="nav-titulo">Plataforma de Ensino</h3>
+
+        <div class="nav-links">
+            <a href="/pagina/inicial/professor">Página Inicial</a>
+            <a href="/sair/professor">Sair</a>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+
+        <h1 class="text-center titulo-principal">Página do Professor</h1>
+
+        <%- include("../flash/mensagem.ejs") %>
+
+        <div class="text-center mb-4">
+            <a href="/alunos/resposta" class="btn btn-primary">Ver Alunos</a>
+        </div>
+
+        <div class="row g-4">
+            <% Disciplinas_existentes.forEach(dis => { %>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card card-custom">
+
+                        <h5 class="card-title">Disciplina: <%= dis.nome %></h5>
+
+                        <p class="card-text">
+                            Professor:
+                            <strong><%= dis.Professor ? dis.Professor.nome : "não tem professor" %></strong>
+                        </p>
+
+                        <div class="botoes-card">
+                            <a href="/tela/cadastro/tarefas/<%= dis.id %>" class="btn btn-custom">
+                                Cadastrar Tarefas
+                            </a>
+
+                            <a href="/pagina/cadastrar/notificacoes/<%= dis.id %>" class="btn btn-custom">
+                                Cadastrar Notificações
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+    </div>
+    <footer class="footer-principal">
+        © 2025 Plataforma de Ensino — Professor
+    </footer>
+
+</body>
+</html>

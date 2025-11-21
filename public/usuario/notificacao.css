@@ -1,0 +1,26 @@
+.notificacao {
+    position: relative;
+    width: 80%;
+    padding: 20px;
+    border: solid 3px rgb(11, 11, 70);
+    border-radius: 20px;
+    margin: 20px auto;
+    background: #f5f5ff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+    top: 20px;
+}
+
+.nome_disciplina_notificacao {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.titulo_notificacao {
+    font-size: 20px;
+}
+
+.texto_notificacao {
+    font-size: 20px;
+}

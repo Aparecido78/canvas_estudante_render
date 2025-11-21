@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/usuario/notificacao.css">
+     <link rel="stylesheet" href="/login.css">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="nav__pra_todos">
+         <a class="tela_inicial" href="/pagina/incial/usuario">Tela inicial</a>
+        <a class="sair_session" href="/sair">Sair</a>
+
+
+    </nav>
+    <h1>Notificações</h1>
+     <% if(error && error.length > 0){  %>
+       <p style="color: white; background:red;"> Error: <%= error %> </p>
+
+    <%  }  %>
+
+    <% if(success && success.length > 0) { %>
+     
+        <p style="color: white; background: green;">Sucesso: <%= success %></p>
+
+
+    <% }  %>
+    <div class="notificacao">
+  <h1>Notificações</h1>
+
+<% Notificacoes_disciplina.forEach(no => { %>
+
+<div class="notificacao">
+    <p class="nome_disciplina_notificacao">
+        <strong>Disciplina:</strong> <%= no.Disciplina.nome %>
+    </p>
+
+    <p class="titulo_notificacao">
+        <strong>Aviso:</strong> <%= no.titulo %>
+    </p>
+
+    <p class="texto_notificacao">
+        <strong>Motivo:</strong> <%= no.texto %>
+    </p>
+</div>
+
+<% }) %>
+
+   </div>
+            
+<footer class="footer_pra_todos">
+    <p class="footer_canvas">© 2025 Canvas Estudantil — Todos os direitos reservados.</p>
+</footer>
+</body>
+</html>

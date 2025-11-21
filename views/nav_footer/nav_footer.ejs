@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <link rel="stylesheet" href="/usuario/pagina_inicial.css">
+    <link rel="stylesheet" href="/login.css">
+    <title>Document</title>
+</head>
+<body>
+<nav id="nav" class="nav__pra_todos">
+        <p id="sair_x">X</p>
+        <p style="color: white; font-size:30px;" id="menu_menor">=</p>
+    
+        <h3 class="nav_ensino_nome">Plataforma De Ensino</h3>
+        <a id="botao_Disciplinas">Disciplinas</a>
+        <a id="botao_notas">Minhas notas</a>
+
+        <a id="botao_perfil">Perfil</a>
+        <a class="tela_inicial" href="/pagina/incial/usuario">Tela inicial</a>
+        <a class="sair_session" href="/sair">Sair</a>
+
+</nav>
+    
+
+    <script src="javascript.js"></script>
+    <script>
+       const  menu_menor = document.getElementById("menu_menor")
+       const  nav = document.getElementById("nav")
+       const sair_x = document.getElementById("sair_x")
+
+
+       menu_menor.addEventListener("click",()=>{
+         nav.style.height = "300px"
+        sair_x.style.display = "flex"
+        menu_menor.style.display = "none"
+
+       })
+       sair_x.addEventListener("click",()=>{
+        menu_menor.style.display = "block"
+        sair_x.style.display = "none"
+        nav.style.height = "60px"
+      
+
+       })
+       const perfil_aluno = document.getElementById("perfil_aluno")
+        const notas__alunos = document.getElementById("notas__alunos")
+        const disciplinas = document.getElementById("disciplinas")
+
+        const botao_Disciplinas = document.getElementById("botao_Disciplinas")
+        const botao_notas = document.getElementById("botao_notas")
+        const botao_perfil = document.getElementById("botao_perfil")
+
+        botao_Disciplinas.addEventListener("click",()=>{
+            perfil_aluno.style.display = "none"
+            notas__alunos.style.display = "none"
+            disciplinas.style.display = "block"
+
+        })
+        botao_notas.addEventListener("click",()=>{
+            perfil_aluno.style.display = "none"
+            notas__alunos.style.display = "block"
+            disciplinas.style.display = "none"
+
+        })
+        botao_perfil.addEventListener("click",()=>{
+            perfil_aluno.style.display = "block"
+            notas__alunos.style.display = "none"
+            disciplinas.style.display = "none"
+
+        })
+
+
+    </script>
+</footer> 
+</body>
+</html>
+
+

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alunos Matriculados</title>
+
+    <link rel="stylesheet" href="/admin/alunos_matriculados.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-main navbar-dark">
+        <div class="container">
+
+            <a href="/pagina/inicial/admin" class="navbar-brand fw-bold">Página Inicial</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item me-3">
+                        <a href="/pagina/inicial/admin" class="btn-nav">Início</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/sair/professor/admin" class="nav-link text-danger fw-bold">Sair</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+
+        <h1 class="text-center titulo mb-4">Alunos Matriculados</h1>
+
+        <h3 class="text-center mb-5">
+            Quantidade total:
+            <span class="fw-bold text-primary"><%= quantidade_alunos %></span>
+        </h3>
+
+        <div class="row g-4">
+
+            <% Alunos_matriculados.forEach(al => { %>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="aluno-card text-center shadow-sm">
+
+                        <img class="foto-aluno mb-3" src="/img/<%= al.foto %>" alt="Foto do aluno">
+
+                        <h5 class="fw-bold mt-3"><%= al.nome %></h5>
+                        <p class="text-muted"><%= al.email %></p>
+
+                    </div>
+                </div>
+            <% }) %>
+
+        </div>
+    </div>
+
+    <footer>
+        Sistema Escolar © 2025 - Admin
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Professores</title>
+
+    <link rel="stylesheet" href="/admin/cadastrar_professores.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+   
+</head>
+<body>
+
+<div class="wrapper">
+
+    <nav class="navbar navbar-expand-lg nav-custom">
+        <div class="container">
+            <a class="navbar-brand text-white" href="/pagina/inicial/admin">Página Inicial</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold text-danger" href="/sair/professor/admin">Sair</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+        <h1 class="titulo text-center mb-4">Cadastro de Professores</h1>
+
+        <%- include("../flash/mensagem.ejs") %>
+
+        <div class="card p-4 formulario-card mx-auto">
+            <form action="/cadastro/professor" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Nome:</label>
+                    <input type="text" name="nome" class="form-control" placeholder="Digite seu nome">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email:</label>
+                    <input type="email" name="email" class="form-control" placeholder="Digite seu email">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Senha:</label>
+                    <input type="password" name="senha" class="form-control" placeholder="Digite sua senha">
+                </div>
+
+                <button type="submit" class="btn btn-custom w-100">Cadastrar</button>
+            </form>
+        </div>
+    </main>
+
+
+</div>
+
+    <footer>
+        Sistema de Ensino © 2025 - Professor
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

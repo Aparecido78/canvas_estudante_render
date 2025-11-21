@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/usuario/pagina_inicial.css">
+    <link rel="stylesheet" href="/usuario/perfil.css">
+    <link rel="stylesheet" href="/login.css">
+    <title>Document</title>
+</head>
+<body>
+    <nav id="nav" class="nav__pra_todos">
+        <p id="sair_x">X</p>
+        <p style="color: white; " id="menu_menor">=</p>
+    
+        <h3 class="nav_ensino_nome">Plataforma De Ensino</h3>
+        <a id="botao_Disciplinas_menor">Disciplinas</a>
+        <a id="botao_notas_menor">Minhas notas</a>
+
+        <a id="botao_perfil_menor">Perfil</a>
+        <a class="tela_inicial" href="/pagina/incial/usuario">Tela inicial</a>
+        <a class="sair_session" href="/sair">Sair</a>
+
+</nav>
+    
+   
+    <h1>pagina inicial usuario</h1>
+    <a class="usuario_nome">Nome: <%= usuario_logado.nome %></a>
+    <%-  include('../flash/mensagem.ejs')  %>
+    
+    <div class="menu">
+        <img class="foto_perfil" src="/img/<%= usuario_logado.foto %>" alt="usuario">
+        <a id="botao_Disciplinas">Disciplinas</a>
+        <br>
+        <a id="botao_notas">Minhas notas</a>
+        <br>
+        <a id="botao_perfil">Perfil</a>
+
+    </div>
+    <div id="disciplinas">
+        <div class="disciplina_lider">
+    <%  Disciplina_existentes.forEach( dis =>{  %>
+        
+      
+        <div class="disciplinas_container">
+         <img class="foto_disciplina" src="/img/<%= dis.foto %>">
+         <div class="professor_disciplina">
+        <h2 class="nom_disciplia"> <%= dis.nome  %></h2>
+        
+        <h3 class="prof"> <%= dis.Professor.nome  %>  </h3>
+        </div>
+        <div class="separar_not_tar">
+        <form action="/notificacoes/<%= dis.id %>" method="post">
+
+            <button class="notificacoes" type="submit">Ver notificações</button>
+
+        </form>
+        <br>
+       
+        <form action="/tarefas/disciplinas/<%= dis.id %>" method="post">
+            <button  class="tarefas" type="submit">Ver tarefas</button>
+            <br><br><br><br><br><br>
+        </form>
+        </div>
+    
+
+        </div>
+    <%  })  %>
+    </div>
+    </div>
+   
+     <br><br>
+     <div id="notas__alunos" class="notas__alunos">
+        <h1 style="margin-left: 20%;">Notas</h1>
+        <%  notas_aluno_atividade.forEach(nota =>{  %>
+            <div class="notas_container_filho">
+            
+        
+           <p>Disciplina: <%= nota.Disciplina ? nota.Disciplina.nome :"sem disciplina" %></p>
+           <p>Titulo da Tarefa: <%= nota.Tarefa ? nota.Tarefa.titulo:"tarefa não encontrada" %> </p>
+           <p class="valor_da_nota"><%= nota.Tarefa ? nota.Tarefa.valor_nota:"tarefa não encontrada" %> </p>
+           <p class="resposta_aluno">Resposta:<%= nota.Resposta ? nota.Resposta.texto :"sem resposta" %></p>
+            <p class="nota_da_tarefa">Nota: <%= nota.nota %></p> 
+           
+            </div>
+
+        <%  }) %>
+     </div>
+     <div id="perfil_aluno" class="perfil_aluno">
+
+        <h1 class="nome_perfil_editar">Editar perfil</h1>
+       
+        <form class="editar_perfil" action="/atualizar/usuario" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="UsuarioId" value="<%= usuario_logado.id %>">
+            <label>Nome</label>
+            <input type="text" name="nome" value="<%= usuario_logado.nome %>" placeholder="digite seu nome">
+            <label>Email:</label>
+            <input type="email" name="email" value="<%= usuario_logado.email %>" placeholder="digite seu email">
+            <label>senha</label>
+            <input type="password" name="senha"  placeholder="digite sua senha">
+            <br>
+            <label>Foto</label>
+            <input type="file" name="foto"> 
+            <button class="butao_perfil" type="submit">Salvar</button>
+        </form>
+        
+     </div>
+     <br><br><br><br><br><br><br><br><br><br>
+     
+<footer class="footer_pra_todos">
+    <p class="footer_canvas">© 2025 Canvas Estudantil — Todos os direitos reservados.</p>
+</footer>
+   
+    <script src="javascript.js"></script>
+    
+
+
+    <script>
+        const  menu_menor = document.getElementById("menu_menor")
+       const  nav = document.getElementById("nav")
+       const sair_x = document.getElementById("sair_x")
+
+
+       menu_menor.addEventListener("click",()=>{
+         nav.style.height = "300px"
+        sair_x.style.display = "flex"
+        menu_menor.style.display = "none"
+        botao_Disciplinas_menor.style.display ="block"
+        botao_notas_menor.style.display ="block"
+        botao_perfil_menor.style.display ="block"
+         
+       
+       })
+       sair_x.addEventListener("click",()=>{
+        menu_menor.style.display = "block"
+        sair_x.style.display = "none"
+        nav.style.height = "60px"
+
+        botao_Disciplinas_menor.style.display ="none"
+        botao_notas_menor.style.display ="none"
+        botao_perfil_menor.style.display ="none"
+      
+
+       })
+       
+        const perfil_aluno = document.getElementById("perfil_aluno")
+        const notas__alunos = document.getElementById("notas__alunos")
+        const disciplinas = document.getElementById("disciplinas")
+
+        const botao_Disciplinas = document.getElementById("botao_Disciplinas")
+        const botao_notas = document.getElementById("botao_notas")
+        const botao_perfil = document.getElementById("botao_perfil")
+
+        botao_Disciplinas.addEventListener("click",()=>{
+            perfil_aluno.style.display = "none"
+            notas__alunos.style.display = "none"
+            disciplinas.style.display = "block"
+
+        })
+        botao_notas.addEventListener("click",()=>{
+            perfil_aluno.style.display = "none"
+            notas__alunos.style.display = "block"
+            disciplinas.style.display = "none"
+
+        })
+        botao_perfil.addEventListener("click",()=>{
+            perfil_aluno.style.display = "block"
+            notas__alunos.style.display = "none"
+            disciplinas.style.display = "none"
+
+        })
+
+
+        const botao_Disciplinas_menor = document.getElementById("botao_Disciplinas_menor")
+        const botao_notas_menor = document.getElementById("botao_notas_menor")
+        const botao_perfil_menor = document.getElementById("botao_perfil_menor")
+        
+
+
+         botao_Disciplinas_menor.addEventListener("click",()=>{
+            perfil_aluno.style.display = "none"
+            notas__alunos.style.display = "none"
+            disciplinas.style.display = "block"
+
+        })
+        botao_notas_menor.addEventListener("click",()=>{
+            perfil_aluno.style.display = "none"
+            notas__alunos.style.display = "block"
+            disciplinas.style.display = "none"
+
+        })
+        botao_perfil_menor.addEventListener("click",()=>{
+            perfil_aluno.style.display = "block"
+            notas__alunos.style.display = "none"
+            disciplinas.style.display = "none"
+
+        })
+
+
+
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

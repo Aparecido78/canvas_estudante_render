@@ -1,0 +1,45 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    width: 100%;
+    background-color: rgb(11, 11, 70);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: auto;
+    position: absolute;
+    bottom: 0;
+    
+}
+.bg-main {
+    background-color: rgb(11, 11, 70);
+}
+
+.card-disciplina {
+    border: 2px solid rgb(11, 11, 70);
+    border-radius: 10px;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.card-disciplina:hover {
+    box-shadow: 0 0 10px rgb(11, 11, 70);
+    transform: translateY(-4px);
+}
+
+.btn-main {
+    background-color: rgb(11, 11, 70);
+    color: white;
+}
+
+.btn-main:hover {
+    background-color: rgb(20, 20, 120);
+    color: white;
+}

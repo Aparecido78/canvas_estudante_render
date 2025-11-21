@@ -1,0 +1,69 @@
+.editar_perfil{
+    width: 70%;
+    height: 300px;
+   
+    display: flex;
+    flex-direction: column;
+    margin-left: 15%;
+    margin-top: 10%;
+    border-radius: 20px;
+    background: #f5f5ff;
+    text-align: center;
+    align-items: center;
+    
+}
+
+
+ input{
+    width: 70%;
+    border-radius: 20px;
+    height: 40px;
+    margin: 5px;
+    font-size: 30px;
+    text-align: center;
+    align-items: center;
+}
+
+.nome_perfil_editar{
+    margin-left: 35%;
+}
+.butao_perfil{
+    width: 30%;
+    margin: 10px;
+}
+.butao_perfil:hover{
+     background: rgb(11, 11, 70);
+    color:white;
+    border: solid 4px rgb(11, 11, 70);
+    box-shadow:  0 0 10px rgb(11, 11, 70) ;
+    
+
+}
+
+
+.foto_perfil{
+    width: 60%;
+    height: 110px;
+    margin-left: 10%;
+    margin-top: 10%;
+}
+
+
+@media screen and (min-width:300px) and (max-width:700px) {
+    .editar_perfil label{
+        font-size: 20px;
+
+    }
+
+
+    
+}
+
+
+
+
+
+
+
+
+

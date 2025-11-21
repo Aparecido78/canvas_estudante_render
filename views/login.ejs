@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="/login.css">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="nav_login">
+        <h3 class="nav_ensino_nome">Plataforma De Ensino</h3>
+
+    </nav>
+
+   <%  if(error && error.length > 0) { %>
+    <p><%= error %></p>
+
+    <%   }%>
+    <% if(success && success.length > 0) { %>
+        <p><%= success %></p>
+
+    <% } %>
+    <div class="conteiner_canvas_nome">
+    <h1 class="nome_canvas">Canvas</h1>
+    <h4 class="nome_login">Faça o login</h4>
+    <br>
+    </div>
+        <form class="form_conteiner" action="/finalizar/login" method="post">
+        <label>Nome:</label>
+        <input type="text" name="nome" placeholder="Digite seu nome:">
+        <br>
+        <label>Email:</label>
+        <input type="text" name="email" placeholder="Digite seu email:">
+        <br>
+        <label>Senha:</label>
+        <input type="text" name="senha" placeholder="Digite sua senha:">
+        <br>
+         <a class="conteiner_cadastro_usuario" href="/tela/cadastro/usuario"><p class="nao_tem_conta">Não tem conta ?</p> <p class="cadastre-se" style="color: blue;">Cadastrece aqui!</p> </a>  
+         <br><br>
+        <button class="butao_login" type="submit">Entrar</button>
+    </form>
+
+<footer class="footer_login">
+</footer> 
+</body>
+</html>
+

@@ -1,0 +1,19 @@
+
+.nav-custom, .footer-custom {
+    background: rgb(11, 11, 70) !important;
+    color: white !important;
+}
+
+.btn-custom {
+    background: rgb(11, 11, 70) !important;
+    color: white !important;
+}
+.btn-custom:hover {
+    background: rgb(20, 20, 90) !important;
+    color: white !important;
+}
+
+
+body {
+    background: #f7f7ff;
+}
